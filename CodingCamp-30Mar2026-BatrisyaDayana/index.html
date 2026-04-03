@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense & Budget Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Expense & Budget Visualizer</h1>
+  <hr>
+
+  <fieldset id="fs-balance">
+    <legend>Total Balance</legend>
+    <input type="number" id="initial-balance" placeholder="Set starting balance e.g. 100" step="0.01"><br><br>
+    <button onclick="setInitialBalance()">Set Balance</button>
+    <p id="balance-display">$0.00</p>
+    <p id="balance-status"></p>
+  </fieldset>
+
+  <fieldset id="fs-add">
+    <legend>Add Transaction</legend>
+    <label for="item-name">Item Name:</label>
+    <input type="text" id="item-name" placeholder="e.g. Lunch"><br>
+    <label for="amount">Amount:</label>
+    <input type="number" id="amount" placeholder="e.g. 5.00" step="0.01"><br>
+    <label for="category">Category:</label>
+    <select id="category">
+      <option>Food</option>
+      <option>Transport</option>
+      <option>Fun</option>
+    </select><br><br>
+    <label for="spend-limit">Spending Limit (alert if over):</label>
+    <input type="number" id="spend-limit" placeholder="e.g. 50.00" step="0.01"><br><br>
+    <button onclick="addTransaction()">Add Transaction</button>
+  </fieldset>
+
+  <fieldset id="fs-transactions">
+    <legend>Transactions</legend>
+    <div id="sort-controls">
+      <label for="sort-by">Sort by:</label>
+      <select id="sort-by" onchange="renderTransactions()">
+        <option value="date">Date Added</option>
+        <option value="amount">Amount</option>
+        <option value="category">Category</option>
+      </select>
+    </div>
+    <ul id="transaction-list"></ul>
+  </fieldset>
+
+  <fieldset id="fs-summary">
+    <legend>Monthly Summary</legend>
+    <div id="monthly-summary"></div>
+  </fieldset>
+
+  <fieldset id="fs-chart">
+    <legend>Spending by Category</legend>
+    <canvas id="pie-chart" width="300" height="300"></canvas>
+  </fieldset>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
